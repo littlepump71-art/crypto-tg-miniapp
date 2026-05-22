@@ -1,0 +1,220 @@
+:root {
+  --bg-base: #050505;
+  --bg-surface: #111111;
+  --bg-surface-hover: #161616;
+  --bg-elevated: #1a1a1a;
+  
+  --text-primary: #F5F5F5;
+  --text-secondary: #8E8E93;
+  
+  --accent-primary: #FFFFFF;
+  --accent-positive: #32D74B;
+  --accent-negative: #FF453A;
+  
+  --spacing-xs: 4px;
+  --spacing-sm: 8px;
+  --spacing-md: 16px;
+  --spacing-lg: 24px;
+  --spacing-xl: 32px;
+  --spacing-xxl: 48px;
+  
+  --radius-sm: 8px;
+  --radius-md: 16px;
+  --radius-lg: 24px;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background-color: var(--bg-base);
+  color: var(--text-primary);
+  font-family: -apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  line-height: 1.5;
+}
+
+.app-container {
+  min-height: 100vh;
+  padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+  padding-top: max(env(safe-area-inset-top), var(--spacing-xxl));
+  padding-bottom: max(env(safe-area-inset-bottom), var(--spacing-xxl));
+  padding-left: var(--spacing-lg);
+  padding-right: var(--spacing-lg);
+  max-width: 1200px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-xxl);
+}
+
+.portfolio-header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: var(--spacing-sm);
+}
+
+.portfolio-header .label {
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--text-secondary);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.portfolio-header .balance {
+  font-size: 2.75rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  color: var(--text-primary);
+  line-height: 1.1;
+}
+
+.change-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 12px;
+  border-radius: 100px;
+  font-size: 0.875rem;
+  font-weight: 500;
+  margin-top: var(--spacing-xs);
+}
+
+.change-badge.positive {
+  background-color: rgba(50, 215, 75, 0.1);
+  color: var(--accent-positive);
+}
+
+.change-badge.negative {
+  background-color: rgba(255, 69, 58, 0.1);
+  color: var(--accent-negative);
+}
+
+.text-positive { color: var(--accent-positive); }
+.text-negative { color: var(--accent-negative); }
+
+.action-bar {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--spacing-md);
+}
+
+.btn {
+  appearance: none;
+  border: none;
+  padding: 16px 24px;
+  border-radius: var(--radius-md);
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.2s ease, opacity 0.2s ease;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.btn:active {
+  transform: scale(0.98);
+}
+
+.btn.primary {
+  background-color: var(--accent-primary);
+  color: var(--bg-base);
+}
+
+.btn.secondary {
+  background-color: var(--bg-surface);
+  color: var(--text-primary);
+}
+
+.holdings-section {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-lg);
+}
+
+.section-title {
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.holdings-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--spacing-md);
+}
+
+.asset-card {
+  background-color: var(--bg-surface);
+  border-radius: var(--radius-lg);
+  padding: var(--spacing-lg);
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-lg);
+  transition: background-color 0.2s ease;
+}
+
+.asset-card:hover {
+  background-color: var(--bg-surface-hover);
+}
+
+.asset-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+}
+
+.asset-identity, .asset-values {
+  display: flex;
+  flex-direction: column;
+}
+
+.asset-values {
+  align-items: flex-end;
+}
+
+.symbol, .fiat-value {
+  font-size: 1.125rem;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.name, .crypto-balance {
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--text-secondary);
+  margin-top: 2px;
+}
+
+.asset-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-top: var(--spacing-md);
+  border-top: 1px solid var(--bg-elevated);
+  font-size: 0.875rem;
+  font-weight: 500;
+}
+
+.asset-footer .price {
+  color: var(--text-secondary);
+}
+
+@media (min-width: 640px) {
+  .holdings-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 1024px) {
+  .holdings-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
